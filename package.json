@@ -1,0 +1,15 @@
+{
+  "name": "google-forms-lite-monorepo",
+  "private": true,
+  "description": "Google Forms Lite — client + GraphQL server",
+  "scripts": {
+    "dev": "kill-port 4000 && concurrently -k -n server,client -c blue,green \"npm run dev --prefix server\" \"wait-on tcp:4000 && npm run dev --prefix client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "kill-port": "^2.0.1",
+    "wait-on": "^8.0.3"
+  }
+}
